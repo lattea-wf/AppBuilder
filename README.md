@@ -6,6 +6,19 @@
 
 ---
 
+## 下载
+
+最新版本：[**v1.0.0**](https://github.com/lattea-wf/AppBuilder/releases/latest) · 全部版本见 [Releases](https://github.com/lattea-wf/AppBuilder/releases)
+
+| 版本 | 大小 | 说明 | 下载 |
+| --- | --- | --- | --- |
+| **完整版** | 426 MB | 已内置 JDK 17 / Android SDK 34 / Gradle 8.7，双击即用，**完全离线可构建** | [ApkBuilder-1.0.0-win-x64-full.zip](https://github.com/lattea-wf/AppBuilder/releases/download/v1.0.0/ApkBuilder-1.0.0-win-x64-full.zip) |
+| **精简版** | 107 MB | 不含工具链，首次运行弹窗询问后从国内镜像自动下载（约 690 MB） | [ApkBuilder-1.0.0-win-x64-lite.zip](https://github.com/lattea-wf/AppBuilder/releases/download/v1.0.0/ApkBuilder-1.0.0-win-x64-lite.zip) |
+
+> 系统要求：Windows 10 / 11 x64。下载后解压，**整个文件夹一起使用**，不要只拿 exe。
+
+---
+
 ## 功能特性
 
 ### 打包能力
