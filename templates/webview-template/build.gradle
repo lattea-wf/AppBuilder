@@ -1,0 +1,5 @@
+// 顶层构建文件：仅声明 AGP 版本，具体配置见 app/build.gradle
+// AGP 8.1.4 与 Gradle 8.7 为官方兼容组合（见方案附录 B 版本映射表）
+plugins {
+    id 'com.android.application' version '8.1.4' apply false
+}

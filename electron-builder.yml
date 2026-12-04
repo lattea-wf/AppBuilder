@@ -1,0 +1,27 @@
+appId: com.apkbuilder.desktop
+productName: ApkBuilder
+copyright: Copyright © 2026 lattea-wf
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - out/**/*
+  - templates/**/*
+  - package.json
+  - '!**/*.map'
+  - '!**/*.ts'
+
+asar: true
+
+win:
+  target:
+    - target: dir
+      arch:
+        - x64
+  icon: build/icon.ico
+  requestedExecutionLevel: asInvoker
+
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/

@@ -1,0 +1,75 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace '{{PACKAGE_NAME}}'
+    compileSdk 34
+    // 显式锁定 build-tools 版本：AGP 8.1.x 的默认值是 33.0.1，
+    // 若不定死，Gradle 会自动往内置 SDK 里下载一份 33.0.1（多 130MB，
+    // 离线环境还会直接构建失败）。
+    buildToolsVersion '34.0.0'
+
+    defaultConfig {
+        applicationId '{{PACKAGE_NAME}}'
+        minSdk 24
+        targetSdk 34
+        versionCode {{VERSION_CODE}}
+        versionName '{{VERSION_NAME}}'
+        // 只保留 ARM 架构，减小包体积（对应方案 4.1 ABI 拆分策略）
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+    }
+
+    buildTypes {
+        release {
+            // R8 代码压缩与混淆（对应方案 4.1 第 5 条）
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 刻意不配置 signingConfig：
+            // AGP 产出 app-release-unsigned.apk，再由桌面端 zipalign + apksigner 处理。
+        }
+        debug {
+            minifyEnabled false
+            applicationIdSuffix '.debug'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/*.kotlin_module']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// Kotlin 1.8 起 stdlib-jdk7/jdk8 的内容已并入 kotlin-stdlib。
+// 依赖树中若同时存在旧版 kotlin-stdlib-jdk8（如 1.6.0）与新 stdlib（1.8.x），
+// checkReleaseDuplicateClasses 会报 CollectionsJDK8Kt 重复类而中断构建。
+// 这里统一强制到同一版本，旧版 jdk7/jdk8 只剩空壳，不再产生重复类。
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.webkit:webkit:1.8.0'
+    implementation 'androidx.core:core:1.12.0'
+}
