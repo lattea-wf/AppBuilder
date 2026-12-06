@@ -247,6 +247,6 @@ A：在「密钥管理」里上传 keystore，然后构建页签名方式选「�
 
 - 作者：lattea-wf
 - GitHub：<https://github.com/lattea-wf/AppBuilder>
-- 联系方式：QQ 1926774812（不常在线）
+- 联系方式：QQ 1926774812（不常在线）邮箱 cx2043310@gmail.com
 - 问题反馈：<https://github.com/lattea-wf/AppBuilder/issues>
 - 赞助支持：<https://afdian.com/a/23tgj7u8>
